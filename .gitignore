@@ -1,0 +1,71 @@
+app.json
+appearance.json
+core-plugins.json
+graph.json
+workspace.json
+settings.json
+# =====================
+# CMake build files
+# =====================
+
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+
+# =====================
+# Visual Studio files
+# =====================
+
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+
+# =====================
+# VS Code local files
+# =====================
+
+.vscode/*.log
+
+
+# =====================
+# Compiled binaries
+# =====================
+
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+*.out
+
+
+# =====================
+# Debug files
+# =====================
+
+Debug/
+Release/
+
+
+# =====================
+# OS files
+# =====================
+
+.DS_Store
+Thumbs.db
+
+
+# =====================
+# Temporary files
+# =====================
+
+*.tmp
+*.temp
+*.log
