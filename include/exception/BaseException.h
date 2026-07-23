@@ -11,5 +11,5 @@ class BaseException:public std::exception {
     }
 
     private:
-    std::string m_message;
+    std::string m_message;//错误信息在存在父类之中，派生类通过what()函数获取错误信息
 };
