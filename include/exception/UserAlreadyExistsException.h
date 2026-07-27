@@ -6,4 +6,4 @@ class UserAlreadyExistsException:public UserException {
     const char* what()const noexcept override{
         return UserException::what();
     }
-}
+};

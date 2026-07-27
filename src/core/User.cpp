@@ -15,3 +15,7 @@ std::string User::getEmail()const
 {
     return m_email;
 }
+std::string User::getPassword() const
+{
+    return m_password;
+}

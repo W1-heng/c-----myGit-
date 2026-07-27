@@ -7,6 +7,7 @@ class User {
     int getId() const;
     std::string getUsername() const;
     std::string getEmail() const;
+    std::string getPassword() const;
     ~User();
     
 
