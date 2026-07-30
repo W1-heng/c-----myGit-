@@ -1,7 +1,7 @@
 #include "repository/UserRepository.h"
 #include "exception/UserAlreadyExistsException.h"
 #include "exception/UserNotFoundException.h"
-int UserRepository::m_nextId =10000000;//id初始值
+int UserRepository::m_nextId =10000;//user的id初始值
 void UserRepository::addUser(const std::string& username,const std::string& password,const std::string& email)
 {
     bool isExist =false;
@@ -27,11 +27,19 @@ void UserRepository::addUser(const std::string& username,const std::string& pass
 }
 void UserRepository::removeUser(const int&id)
 {
-   for(int i=0;i<m_users.size();i++)
+   for(auto it = m_users.begin(); it != m_users.end(); ++it)
+   {
+     if(it->getId() == id)
+     {
+         m_users.erase(it);
+         m_storage->save(m_users);//保存用户数据到存储中
+         return;
+     }
+   }
    {
          if(m_users[i].getId() == id)
           {
-                m_users.erase(m_users.begin()+i,1); //将用户标记为不存在
+                m_users.erase(m_users.begin()+i); 
                 m_storage->save(m_users);
                 break;
           }

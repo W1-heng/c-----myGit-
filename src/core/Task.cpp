@@ -1,10 +1,11 @@
 #include "Task.h"
 
 Task::Task(const int& id,
+    const int& userId,
     const std::string& name,
     const std::string& description
 )
-: m_id(id), m_name(name), m_description(description), m_status(Status::CREATED), m_priority(Priority::MEDIUM) {
+: m_id(id), m_userId(userId), m_name(name), m_description(description), m_status(Status::CREATED), m_priority(Priority::MEDIUM) {
     m_createdAt = std::chrono::system_clock::now();
 }
 Task:: const int getId()const{
@@ -27,6 +28,12 @@ Task::const TimePoint getCreatedAt() const {
 }
 Task::const TimePoint getExecutedAt() const {
     return m_executedAt;
+}
+Task::const void setName(const std::string& name) {
+    m_name = name;
+}
+Task::const void setDescription(const std::string& description) {
+    m_description = description;
 }
 Task::const void setStatus(const Status& status) {
     m_status = status;

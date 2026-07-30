@@ -4,6 +4,7 @@
 class Task {
     public:
     Task(const int& id,
+        const int& userId,
         const std::string& name,
         const std::string& description
     );
@@ -15,12 +16,15 @@ class Task {
     const Priority getPriority() const;
     const TimePoint getCreatedAt() const;
     const TimePoint getExecutedAt() const;
+    const void setName(const std::string& name);
+    const void setDescription(const std::string& description);
     const void setStatus(const Status& status);
     const void setPriority(const Priority& priority);
     const void setExecutedAt(const TimePoint& executedAt);
     
     private:
     int m_id;
+    int m_userId;
     std::string m_name;
     std::string m_description;
     enum class Status {
@@ -40,4 +44,4 @@ class Task {
     TimePoint m_executedAt;
 
 
-}
+};
